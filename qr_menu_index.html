@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>القائمة</title>
+  <meta name="description" content="منيو إلكتروني عربي RTL، متجاوب وخفيف." />
+  <style>
+    :root{
+      --bg:#0f1220;          /* خلفية داكنة أنيقة */
+      --card:#161a2e;        /* بطاقات */
+      --muted:#8b92b2;       /* نص خافت */
+      --text:#eef2ff;        /* نص أساسي */
+      --brand:#6ee7b7;       /* لون إبراز */
+      --brand-2:#60a5fa;     /* لون إبراز ثانوي */
+      --chip:#1e243f;        /* خلفية الفلاتر */
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family: "Cairo", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1100px 600px at 100% -10%, rgba(96,165,250,.16), transparent 55%),
+                  radial-gradient(1000px 500px at -10% 110%, rgba(110,231,183,.14), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    .container{max-width:1050px; margin:auto; padding:24px;}
+    header{
+      position:sticky; top:0; z-index:10; backdrop-filter:saturate(180%) blur(8px);
+      background:linear-gradient(180deg, rgba(15,18,32,.85), rgba(15,18,32,.55));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .head-wrap{display:flex; align-items:center; gap:14px; padding:14px 24px;}
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow);} 
+    .title{font-weight:800; letter-spacing:.2px}
+    .muted{color:var(--muted); font-size:13px}
+    .search{
+      flex:1; display:flex; align-items:center; gap:10px; background:var(--chip); border:1px solid rgba(255,255,255,.06);
+      padding:10px 14px; border-radius:14px; transition:.2s ease;
+    }
+    .search input{flex:1; background:transparent; border:none; color:var(--text); outline:none; font-size:15px}
+    .search:focus-within{box-shadow:0 0 0 2px rgba(96,165,250,.25)}
+    .badge{font-size:12px; color:var(--muted)}
+
+    /* فلاتر التصنيفات */
+    .chips{display:flex; flex-wrap:wrap; gap:10px; padding:12px 24px 18px}
+    .chip{cursor:pointer; user-select:none; padding:8px 14px; border-radius:999px; background:var(--chip);
+      border:1px solid rgba(255,255,255,.08); color:#cbd5e1; transition:.2s}
+    .chip:hover{transform:translateY(-1px)}
+    .chip.active{background:linear-gradient(135deg, rgba(110,231,183,.18), rgba(96,165,250,.18)); color:#fff; border-color:rgba(255,255,255,.18)}
+
+    /* الشبكة */
+    .grid{display:grid; gap:16px; grid-template-columns:repeat(1,minmax(0,1fr));}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+    /* البطاقة */
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column}
+    .figure{position:relative; aspect-ratio:4/3; background:#0b0e1a}
+    .figure img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+    .pill{position:absolute; top:10px; inset-inline-start:10px; background:rgba(0,0,0,.45); color:#fff; font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.15)}
+    .content{padding:14px}
+    .name{font-weight:700; font-size:18px; margin:0 0 6px}
+    .desc{color:#c7cbe1; font-size:14px; line-height:1.6; min-height:44px}
+    .meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+    .price{font-weight:800; font-size:18px}
+    .currency{opacity:.9; font-weight:600; margin-inline-start:4px; font-size:13px}
+    .btn{
+      border:1px solid rgba(255,255,255,.12); background:transparent; color:#fff; padding:9px 12px; border-radius:12px; cursor:pointer; transition:.2s; font-weight:700;
+    }
+    .btn:hover{border-color:rgba(255,255,255,.26)}
+    .btn.ghost{opacity:.9}
+
+    /* شريط أسفل للتنويه */
+    .note{margin-top:18px; color:var(--muted); font-size:13px}
+
+    /* حوار التفاصيل */
+    dialog{border:none; border-radius:18px; padding:0; background:var(--card); color:var(--text); width:min(520px, 94vw); box-shadow:var(--shadow)}
+    .dlg-head{display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.08)}
+    .dlg-body{padding:16px}
+    .x{cursor:pointer; border:none; background:transparent; color:#fff; font-size:20px}
+    .dlg-figure{aspect-ratio:16/9; background:#0b0e1a}
+    .dlg-figure img{width:100%; height:100%; object-fit:cover}
+
+    /* شريط فرز */
+    .toolbar{display:flex; gap:10px; align-items:center; padding:0 24px 16px}
+    select, option{
+      background:var(--chip); color:var(--text); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:10px 12px; font-weight:600
+    }
+
+    /* تذييل بسيط */
+    footer{padding:26px 24px 34px; color:var(--muted); font-size:13px; text-align:center}
+    a{color:var(--brand-2); text-decoration:none}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="head-wrap container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="title">القائمة</div>
+          <div class="muted">مرحباً بك 👋 اختر الصنف وابحث بسرعة</div>
+        </div>
+      </div>
+      <label class="search" aria-label="ابحث في الأصناف">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 21l-3.5-3.5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="6" stroke="#cbd5e1" stroke-width="2"/></svg>
+        <input id="q" type="search" placeholder="ابحث باسم الطبق أو الوصف" />
+      </label>
+    </div>
+    <div class="toolbar">
+      <div class="badge" id="count">0 صنف</div>
+      <div style="flex:1"></div>
+      <label class="badge">الفرز:
+        <select id="sort">
+          <option value="popular">حسب الشيوع</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+          <option value="name">الاسم (أ-ي)</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="grid" role="list"></div>
+    <p class="note">⚠️ هذه واجهة عرض فقط (بدون طلبات أو دفع). يمكن لاحقًا إضافة نظام طلبات إذا رغبت.</p>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> جميع الحقوق محفوظة. • واجهة منيو إلكترونية خفيفة وسريعة.</div>
+  </footer>
+
+  <!-- حوار التفاصيل -->
+  <dialog id="dlg">
+    <div class="dlg-head">
+      <strong id="dlg-name">العنصر</strong>
+      <button class="x" id="dlg-close" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="dlg-figure"><img id="dlg-img" alt="صورة الطبق" loading="lazy"></div>
+    <div class="dlg-body">
+      <p id="dlg-desc" class="muted" style="line-height:1.8"></p>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px">
+        <div class="price" id="dlg-price"></div>
+        <button class="btn ghost" id="dlg-copy">نسخ السعر</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // ====== 1) بيانات المنيو (عدّلها كما تشاء) ======
+    const CATEGORIES = [
+      { id: 'all',    name: 'الكل' },
+      { id: 'drinks', name: 'مشروبات' },
+      { id: 'pizza',  name: 'بيتزا' },
+      { id: 'sand',   name: 'سندويش' },
+      { id: 'dess',   name: 'حلويات' },
+    ];
+
+    /**
+     * العناصر: id, name, desc, price (IQD), img, cat, popular (number)
+     */
+    const ITEMS = [
+      { id:'p1', name:'بيتزا مارجريتا', desc:'عجينة طازجة مع صلصة طماطم وجبن موزاريلا.', price: 7000, img:'https://images.unsplash.com/photo-1548365328-9f547fb0953a?q=80&w=1200&auto=format&fit=crop', cat:'pizza', popular: 98 },
+      { id:'p2', name:'بيتزا فاهيتا دجاج', desc:'شرائح دجاج متبلة مع فلفل ألوان وبصل.', price: 9000, img:'https://images.unsplash.com/photo-1605478063906-43f7f1d8bd3b?q=80&w=1200&auto=format&fit=crop', cat:'pizza', popular: 93 },
+      { id:'s1', name:'شاورما عربي', desc:'خبز عربي، ثوم، خيار مخلل، صوص خاص.', price: 5000, img:'https://images.unsplash.com/photo-1625944524903-45ab0dcb2b3f?q=80&w=1200&auto=format&fit=crop', cat:'sand', popular: 89 },
+      { id:'s2', name:'برغر دبل', desc:'لحم بقري 2×، جبن شيدر، خس وطماطم.', price: 8500, img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=1200&auto=format&fit=crop', cat:'sand', popular: 87 },
+      { id:'d1', name:'عصير برتقال طازج', desc:'طبيعي 100% بدون سكر مضاف.', price: 2500, img:'https://images.unsplash.com/photo-1542444459-db63c4b1d6b3?q=80&w=1200&auto=format&fit=crop', cat:'drinks', popular: 84 },
+      { id:'d2', name:'آيس لاتيه', desc:'قهوة إسبرسو مع حليب بارد ومكعبات ثلج.', price: 4000, img:'https://images.unsplash.com/photo-1527059353667-2c6925f0b1d7?q=80&w=1200&auto=format&fit=crop', cat:'drinks', popular: 86 },
+      { id:'ds1', name:'تشيز كيك', desc:'كريمي مع صوص فراولة.', price: 4500, img:'https://images.unsplash.com/photo-1505253569007-2a4dd3eb9d4f?q=80&w=1200&auto=format&fit=crop', cat:'dess', popular: 81 },
+      { id:'ds2', name:'براونيز شوكولاتة', desc:'غني ومقرمش من الأطراف وطري من الداخل.', price: 4000, img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476a?q=80&w=1200&auto=format&fit=crop', cat:'dess', popular: 83 },
+    ];
+
+    // ====== 2) أدوات مساعدة ======
+    const IQD = new Intl.NumberFormat('ar-IQ');
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+    function formatPrice(v){
+      return IQD.format(v) + ' <span class="currency">د.ع</span>';
+    }
+
+    // ====== 3) إنشاء الفلاتر (التصنيفات) ======
+    const chipsEl = $('#chips');
+    function renderChips(active="all"){
+      chipsEl.innerHTML = CATEGORIES.map(c => `
+        <button class="chip ${c.id === active ? 'active':''}" data-cat="${c.id}">${c.name}</button>
+      `).join('');
+    }
+
+    // ====== 4) بناء البطاقات ======
+    const gridEl = $('#grid');
+
+    function cardTemplate(item){
+      return `
+        <article class="card" role="listitem" data-id="${item.id}">
+          <div class="figure">
+            <img src="${item.img}" alt="${item.name}" loading="lazy"/>
+            <span class="pill">${categoryName(item.cat)}</span>
+          </div>
+          <div class="content">
+            <h3 class="name">${item.name}</h3>
+            <p class="desc">${item.desc}</p>
+            <div class="meta">
+              <div class="price">${formatPrice(item.price)}</div>
+              <div style="display:flex; gap:8px">
+                <button class="btn ghost" data-action="details" data-id="${item.id}">تفاصيل</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function categoryName(id){
+      return (CATEGORIES.find(c=>c.id===id) || {name:'غير مصنف'}).name;
+    }
+
+    // ====== 5) منطق التصفية والبحث والفرز ======
+    const state = {
+      cat: 'all',
+      q: '',
+      sort: 'popular'
+    };
+
+    function applyFilters(){
+      let list = ITEMS.slice();
+      if(state.cat !== 'all') list = list.filter(i => i.cat === state.cat);
+      if(state.q) {
+        const q = state.q.trim().toLowerCase();
+        list = list.filter(i => (i.name+" "+i.desc).toLowerCase().includes(q));
+      }
+      switch(state.sort){
+        case 'price-asc': list.sort((a,b)=>a.price-b.price); break;
+        case 'price-desc': list.sort((a,b)=>b.price-a.price); break;
+        case 'name': list.sort((a,b)=>a.name.localeCompare(b.name,'ar')); break;
+        default: list.sort((a,b)=>b.popular-a.popular); // popular
+      }
+      $('#count').textContent = `${list.length} صنف`;
+      gridEl.innerHTML = list.map(cardTemplate).join('');
+    }
+
+    // ====== 6) الأحداث ======
+    document.addEventListener('click', (e)=>{
+      const chip = e.target.closest('.chip');
+      if(chip){
+        state.cat = chip.dataset.cat; renderChips(state.cat); applyFilters();
+      }
+      const btn = e.target.closest('button[data-action="details"]');
+      if(btn){
+        const item = ITEMS.find(i=>i.id===btn.dataset.id);
+        if(item) openDialog(item);
+      }
+    });
+
+    $('#q').addEventListener('input', (e)=>{ state.q = e.target.value; applyFilters(); });
+    $('#sort').addEventListener('change', (e)=>{ state.sort = e.target.value; applyFilters(); });
+
+    // ====== 7) حوار التفاصيل ======
+    const dlg = $('#dlg');
+    $('#dlg-close').onclick = ()=> dlg.close();
+    $('#dlg-copy').onclick = ()=>{
+      const txt = $('#dlg-price').innerText.replace(/\s+/g,' ').trim();
+      navigator.clipboard.writeText(txt).then(()=>{
+        $('#dlg-copy').textContent = 'تم النسخ ✓';
+        setTimeout(()=>$('#dlg-copy').textContent='نسخ السعر', 1200);
+      });
+    };
+
+    function openDialog(item){
+      $('#dlg-name').textContent = item.name;
+      $('#dlg-desc').textContent = item.desc;
+      $('#dlg-img').src = item.img;
+      $('#dlg-price').innerHTML = formatPrice(item.price);
+      dlg.showModal();
+    }
+
+    // ====== 8) تهيئة ======
+    (function init(){
+      renderChips('all');
+      applyFilters();
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
